@@ -44,6 +44,23 @@ Substitute the desired cask or use your regular `brew upgrade` for all packages.
 
 The former taps were `darylz/solomd`, `darylz/unterm` and `darylz/tryomarchy`. Tap the new repository and trust each replacement first. An existing installation can still point at its original tap even when the versions match. Check the source with `brew info --cask <name>`. Avoid forced untapping, which can uninstall apps. **Do not uninstall Unterm to migrate it.** Its ordinary uninstall removes user data.
 
+For Homebrew 7.0.21, the following example uses Homebrew’s internal Ruby API to change only the tap recorded in the installation receipt. Back up the receipt first. Replace `solomd` throughout with the relevant token. Run this after tapping and trusting the replacement. If a check fails, stop before untapping.
+
+```sh
+HOMEBREW_DEVELOPER=1 brew ruby -e '
+  require "cask/cask_loader"
+  name = "solomd"
+  tab = Cask::CaskLoader.load_installed_tab(name)
+  abort "Unexpected source" unless tab.tap&.name == "darylz/#{name}"
+  target = Cask::CaskLoader.load("darylz/taps/#{name}")
+  abort "Unexpected target" unless target.tap&.name == "darylz/taps" && target.token == name
+  tab.tap = target.tap
+  tab.write
+'
+```
+
+Verify that `source.tap` in `$(brew --prefix)/Caskroom/solomd/.metadata/INSTALL_RECEIPT.json` is now `darylz/taps`. Then run `brew untap darylz/solomd`. Cancel if Homebrew proposes uninstalling anything. The next normal upgrade refreshes the remaining installation metadata.
+
 ## Remove
 
 Back up anything you want to keep. Use only the command for the intended app.
