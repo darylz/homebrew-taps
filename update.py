@@ -16,7 +16,7 @@ RELEASES = {
         "x86_64_linux": "SoloMD_{}_amd64.AppImage",
     }),
     "unterm": ("zhitongblog/unterm", {"": "Unterm-macos-v{}.dmg"}),
-    "tryomarchy": ("omacom/try-omarchy", {"": "TryOmarchy.dmg"}),
+    "try-omarchy": ("omacom/try-omarchy", {"": "TryOmarchy.dmg"}),
 }
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+"
 SHA = r"[a-f0-9]{64}"

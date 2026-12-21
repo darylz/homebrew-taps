@@ -1,4 +1,4 @@
-cask "tryomarchy" do
+cask "try-omarchy" do
   version "1.5.0"
   sha256 "f448f0ac7339f3c4f48b20015779d77cfc717877a8437ced47e2d4dbe55185d2"
 
