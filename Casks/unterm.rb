@@ -1,6 +1,6 @@
 cask "unterm" do
-  version "0.76.4"
-  sha256 "4342bf0391fe356b59fe60a3a324db1703146b09e274da298203f15c0e7dee3f"
+  version "0.76.6"
+  sha256 "73c78b0782cf9a55155c31ed72b54c11483e6b683e254b2616f68ac009c55f2b"
 
   url "https://github.com/zhitongblog/unterm/releases/download/v#{version}/Unterm-macos-v#{version}.dmg"
   name "Unterm"
