@@ -2,11 +2,11 @@ cask "solomd" do
   arch arm: "aarch64", intel: "amd64"
   os macos: "universal.dmg", linux: "#{arch}.AppImage"
 
-  version "5.7.2"
-  sha256 arm:          "92453b200c900a6a3b2cafa68d0437487c7e1fbaa80a614826e79cc5ea3bc064",
-         intel:        "92453b200c900a6a3b2cafa68d0437487c7e1fbaa80a614826e79cc5ea3bc064",
-         arm64_linux:  "d049bbb2f2098198ba832b449b2055077713341501e348b01254f3305d07c89b",
-         x86_64_linux: "f7fb2ef474baa9d8c705aa8736b91c317e4d26c80a21a531bb4fe418e378e620"
+  version "5.7.3"
+  sha256 arm:          "9f92cc8e6eae6b07b093fb4294a9a8a4f90362c3a2ee523cb38ccb68538332ac",
+         intel:        "9f92cc8e6eae6b07b093fb4294a9a8a4f90362c3a2ee523cb38ccb68538332ac",
+         arm64_linux:  "724721f2fad375ad2ab70db0948ce87256eba2eadc2ed038250e2a091746a93f",
+         x86_64_linux: "c946f3e852f7159e19ab4faed17cc5138f4774e86058f958b10e2cd9552de146"
 
   filename = "SoloMD_#{version}_#{os}"
   url "https://github.com/zhitongblog/solomd/releases/download/v#{version}/#{filename}"
