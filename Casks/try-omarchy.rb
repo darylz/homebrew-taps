@@ -1,6 +1,6 @@
 cask "try-omarchy" do
-  version "1.5.0"
-  sha256 "f448f0ac7339f3c4f48b20015779d77cfc717877a8437ced47e2d4dbe55185d2"
+  version "1.6.0"
+  sha256 "d44a375203cf2fb48aa2a3dc656ebaca6927c1e14c459cacf2c748a8bab36eed"
 
   url "https://github.com/omacom/try-omarchy/releases/download/v#{version}/TryOmarchy.dmg"
   name "Try Omarchy"
