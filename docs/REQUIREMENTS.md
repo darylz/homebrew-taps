@@ -1,6 +1,6 @@
 # Tap requirements
 
-Maintain [darylz/homebrew-taps](https://github.com/darylz/homebrew-taps) on main. Keep the three tokens stable and the [README](../README.md) aligned with the supported platforms, trust instructions and data-loss warnings. Distribute metadata only. Keep GitHub latest livecheck support.
+Maintain [darylz/homebrew-taps](https://github.com/darylz/homebrew-taps) on main. Keep cask tokens stable and the [README](../README.md) aligned with the supported platforms, trust instructions and data-loss warnings. Distribute metadata only. Keep GitHub latest livecheck support.
 
 ## Release process
 
@@ -13,12 +13,14 @@ Maintain [darylz/homebrew-taps](https://github.com/darylz/homebrew-taps) on main
 
 | Token | Repository | Required assets for version X.Y.Z |
 | --- | --- | --- |
+| openbot | openbot-hub/openbot | OpenBot-X.Y.Z-arm64.dmg, OpenBot-X.Y.Z-x64.dmg, OpenBot-X.Y.Z-arm64.AppImage, OpenBot-X.Y.Z-x86_64.AppImage |
 | solomd | zhitongblog/solomd | SoloMD_X.Y.Z_universal.dmg, SoloMD_X.Y.Z_aarch64.AppImage, SoloMD_X.Y.Z_amd64.AppImage |
 | unterm | zhitongblog/unterm | Unterm-macos-vX.Y.Z.dmg |
 | try-omarchy | omacom/try-omarchy | TryOmarchy.dmg |
 
 ## Platform and data handling
 
+- [OpenBot](../Casks/openbot.rb) installs OpenBot.app on Apple Silicon and Intel from macOS 13, or OpenBot.AppImage on Linux ARM64 and x86-64. Exclude the separate Host installer. Preserve user data on removal.
 - [SoloMD](../Casks/solomd.rb) supports both Mac architectures from Big Sur and both Linux architectures listed above. Keep the Linux target SoloMD.AppImage. Preserve existing platform-specific zap paths, including legacy caches.
 - [Try Omarchy](../Casks/try-omarchy.rb) requires Apple Silicon and Sequoia or later. Preserve the VM on ordinary removal and upgrades. Warn before zap and leave custom VM locations and shared folders alone. Keep guest updates independent. Watch upstream [signed appcast](https://github.com/omacom/try-omarchy/pull/480) and [in-app updater](https://github.com/omacom/try-omarchy/pull/481) proposals for packaging changes.
 - [Unterm](../Casks/unterm.rb) supports Intel and Apple Silicon from Big Sur. Keep the bundled CLI in the same macOS cask. Linux remains out of scope.

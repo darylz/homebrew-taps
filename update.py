@@ -10,6 +10,12 @@ from pathlib import Path
 # Keys match the Homebrew sha256 stanza. The universal DMG is shared.
 MAC = "SoloMD_{}_universal.dmg"
 RELEASES = {
+    "openbot": ("openbot-hub/openbot", {
+        "arm": "OpenBot-{}-arm64.dmg",
+        "intel": "OpenBot-{}-x64.dmg",
+        "arm64_linux": "OpenBot-{}-arm64.AppImage",
+        "x86_64_linux": "OpenBot-{}-x86_64.AppImage",
+    }),
     "solomd": ("zhitongblog/solomd", {
         "arm": MAC, "intel": MAC,
         "arm64_linux": "SoloMD_{}_aarch64.AppImage",

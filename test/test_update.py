@@ -31,6 +31,16 @@ class ReleaseTests(unittest.TestCase):
                 update.render(token, changed, release)
             self.verify.reset_mock()
 
+    def test_openbot_platform_checksums(self):
+        source = Path("Casks/openbot.rb").read_text()
+        release = self.release("openbot")
+        assets = {asset["name"]: asset["digest"][7:] for asset in release["assets"]}
+        result = update.render("openbot", source, release)
+        for key, suffix in [("arm", "arm64.dmg"), ("intel", "x64.dmg"),
+                            ("arm64_linux", "arm64.AppImage"), ("x86_64_linux", "x86_64.AppImage")]:
+            digest = assets["OpenBot-99.10.0-" + suffix]
+            self.assertRegex(result, rf'\b{key}: +"{digest}"')
+
     def test_invalid_releases(self):
         source = Path("Casks/solomd.rb").read_text()
         for change in [dict(draft=True), dict(prerelease=True), dict(tag_name="v6.0.0-beta"),

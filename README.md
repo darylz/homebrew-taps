@@ -1,9 +1,10 @@
 # darylz/taps
 
-One unofficial Homebrew tap for three applications. Downloads come directly from upstream GitHub releases.
+One unofficial Homebrew tap for four applications. Downloads come directly from upstream GitHub releases.
 
 | Cask | Supported systems | Installed application |
 | --- | --- | --- |
+| [openbot](https://github.com/openbot-hub/openbot/releases) | macOS 13+ on Intel or Apple Silicon, Linux x86-64 or ARM64 with Homebrew AppImage support | OpenBot.app or `~/Applications/OpenBot.AppImage` |
 | [solomd](https://github.com/zhitongblog/solomd/releases) | macOS 11+ on Intel or Apple Silicon, Linux x86-64 or ARM64 with Homebrew AppImage support | SoloMD.app or `~/Applications/SoloMD.AppImage` |
 | [unterm](https://github.com/zhitongblog/unterm/releases) | macOS 11+ on Intel or Apple Silicon | Unterm.app and `unterm-cli` |
 | [try-omarchy](https://github.com/omacom/try-omarchy/releases) | macOS 15+ on Apple Silicon, about 15 GB free | Try Omarchy.app |
@@ -13,6 +14,9 @@ One unofficial Homebrew tap for three applications. Downloads come directly from
 Run `brew tap darylz/taps` once. Choose the pair of commands for each app you want. Older Homebrew versions without `brew trust` can skip the trust step.
 
 ```sh
+brew trust --cask darylz/taps/openbot
+brew install --cask darylz/taps/openbot
+
 brew trust --cask darylz/taps/solomd
 brew install --cask darylz/taps/solomd
 
@@ -25,6 +29,7 @@ brew install --cask darylz/taps/try-omarchy
 
 For an identical manually installed Mac app, add `--adopt` to the install command. For a Homebrew installation from an older tap, see the migration notes below.
 
+- OpenBot installs the desktop app. The standalone OpenBot Host package is separate. See the [Linux instructions](https://github.com/openbot-hub/openbot#linux) for AppArmor requirements.
 - Launch SoloMD from Applications or your Linux application menu.
 - Unterm runs `unterm-cli setup-ai` as your user. It updates MCP registrations, managed context and hooks for detected clients. Open Unterm and restart those clients.
 - Try Omarchy downloads about 3 GB on first launch. Shut down the VM and quit the app before upgrading, reinstalling or removing it. Update the guest separately with `omarchy update` inside the VM.
@@ -76,6 +81,7 @@ Verify that `source.tap` in `$(brew --prefix)/Caskroom/solomd/.metadata/INSTALL_
 
 Back up anything you want to keep. Use only the command for the intended app.
 
+- `brew uninstall --cask darylz/taps/openbot` leaves user settings and data in place.
 - `brew uninstall --cask darylz/taps/solomd` keeps settings. Add `--zap` to trash the [listed files](Casks/solomd.rb).
 - **Ordinary Unterm removal trashes settings, profiles, screenshots and sessions, including data shared by other copies.** `brew uninstall --cask darylz/taps/unterm` quits this installation, runs `setup-ai --remove` and trashes the [designated paths](Casks/unterm.rb). AI client backups may remain. Older receipts acquire the current cleanup instructions on upgrade or reinstall.
 - `brew uninstall --cask darylz/taps/try-omarchy` keeps the VM and settings. **Adding `--zap` trashes the default VM and its files.** Use Manage VMs first for custom locations. Shared folders and custom VM locations are left alone.
