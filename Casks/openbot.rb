@@ -2,11 +2,11 @@ cask "openbot" do
   arch arm: "arm64", intel: on_system_conditional(macos: "x64", linux: "x86_64")
   os macos: "dmg", linux: "AppImage"
 
-  version "0.97.0"
-  sha256 arm:          "b92a2dbdb78b44073db1de4c0339242d775a3f1c0aad5b63ef9daded5dc5fbec",
-         intel:        "2136127b17734b4266e05cb78fa249181cb52c0bac6e4e20050b94b5be721975",
-         arm64_linux:  "4d1e8e45ce39b8fff70f02dc57067ef84184132893fe14f866a80683342c256d",
-         x86_64_linux: "75f657ed64533549fa8fd6e173531097342db86cebaa7acc1393aadab986aaf1"
+  version "0.98.0"
+  sha256 arm:          "38f91a4d6ba5bfa562b91a3cd336f226d666b672b3b705e29a2f951646f0deeb",
+         intel:        "5e4857aa0a4cf99826c4be999aab2d0593de1cc5d1478bd646c3393713df9cc2",
+         arm64_linux:  "8fc9b9af8dda6ed87358539a882985516793b646e10e2473516296f171ba40dc",
+         x86_64_linux: "e04d33d080ab6ed7722d41ab78fb90528d9eb913b09cb9c37eafaed291632272"
 
   filename = "OpenBot-#{version}-#{arch}.#{os}"
   url "https://github.com/openbot-hub/openbot/releases/download/v#{version}/#{filename}"
